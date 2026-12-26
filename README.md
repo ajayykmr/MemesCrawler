@@ -1,14 +1,12 @@
 # MemesCrawler
 
-This app uses retrofit library to fetch JSON data from an API.
+An Android app in Kotlin that fetches memes from Reddit and shows them in a scrolling feed. I built it in college while learning native Android, working out one piece at a time.
 
-This app uses the API: https://github.com/D3vd/Meme_Api
+How it works:
 
-API GET request: https://meme-api.herokuapp.com/gimme/100
+- Retrofit requests 100 memes at a time from [Meme API](https://github.com/D3vd/Meme_Api), and Gson parses them into Kotlin data classes.
+- A `RecyclerView` shows each meme as a card, with Picasso loading the images.
+- Posts marked NSFW are replaced with a placeholder.
+- If the network request fails, for example with no connection, the app shows an error with a retry button.
 
-We get the meme image URL from the JSON file and use the picasso library to display it in a ImageView.
-
-All ImageViews are inside a CardView.
-
-You can scroll through different memes. (RecyclerView was used for this)
-
+The app points to Meme API's old Heroku address, which has shut down, so it no longer works as it is.
